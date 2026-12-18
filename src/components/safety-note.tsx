@@ -1,15 +1,20 @@
 import type { ReactNode } from "react";
+import { cn } from "cn";
 
 type SafetyNoteProps = {
   title: string;
   children: ReactNode;
+  className?: string;
 };
 
-export function SafetyNote({ title, children }: SafetyNoteProps) {
+export function SafetyNote({ title, children, className }: SafetyNoteProps) {
   return (
     <aside
       role="note"
-      className="rounded-card border border-line bg-safety px-5 py-5 text-navy sm:px-6"
+      className={cn(
+        "w-full rounded-card border border-line bg-safety px-6 py-6 text-navy",
+        className,
+      )}
     >
       <p className="inline-flex rounded-full bg-amber px-3 py-1 text-sm font-semibold text-navy">
         {title}

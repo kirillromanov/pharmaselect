@@ -252,6 +252,51 @@ html[data-cookie-choice] body {
   padding-bottom: 0;
 }
 
+.info-block {
+  width: 100%;
+  max-width: 48rem;
+}
+
+.soft-card:hover,
+.soft-card:focus-visible {
+  border-color: var(--teal);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--navy) 8%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .soft-card {
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .soft-card:hover,
+  .soft-card:focus-visible {
+    transform: translateY(-0.2rem);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-reveal {
+      animation: scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+  }
+}
+
+@keyframes scroll-reveal {
+  from {
+    transform: translateY(0.65rem);
+  }
+
+  to {
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

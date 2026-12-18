@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { InfoSideCard } from "@/components/info-side-card";
 import { ProductBreadcrumbs, ProductRecord, ViewSwitch } from "@/components/product/product-frame";
 import { SafetyNote } from "@/components/safety-note";
 import { Button } from "@/components/ui/button";
@@ -19,11 +20,15 @@ export async function PatientView({ product }: { product: Product }) {
     : product.therapeuticArea;
   const leaflet = localDocumentHref(product.patient.leaflet);
 
+  const pack =
+    product.packSizes.length > 0 ? product.packSizes.join(", ") : t("notStated");
+
   return (
     <article className="mx-auto w-full max-w-page px-6 py-12 sm:py-16">
-      <div className="max-w-3xl">
-        <ProductBreadcrumbs product={product} current={false} />
-        <header className="mt-6">
+      <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_18.5rem]">
+        <div>
+          <ProductBreadcrumbs product={product} current={false} />
+          <header className="mt-6">
           <Chip>{areaLabel}</Chip>
           <p className="mt-5 text-sm font-semibold text-teal">{t("patientEyebrow")}</p>
           <h1 className="mt-3 text-headline text-navy">{product.name}</h1>
@@ -31,9 +36,9 @@ export async function PatientView({ product }: { product: Product }) {
           <div className="mt-6">
             <ViewSwitch slug={product.slug} current="patient" />
           </div>
-        </header>
+          </header>
 
-        <div className="mt-12 flex flex-col gap-12">
+          <div className="mt-12 flex flex-col gap-12">
           <section aria-labelledby="what-for">
             <h2 id="what-for" className={heading}>
               {t("whatFor")}
@@ -48,7 +53,7 @@ export async function PatientView({ product }: { product: Product }) {
             <p className={copy}>{product.patient.howToTake}</p>
           </section>
 
-          <SafetyNote title={t("safetyTitle")}>
+          <SafetyNote title={t("safetyTitle")} className="w-full">
             <p className="text-[1.25rem] leading-[1.6] sm:text-[1.375rem]">{product.patient.safety}</p>
           </SafetyNote>
 
@@ -98,10 +103,12 @@ export async function PatientView({ product }: { product: Product }) {
             </p>
             <p className="text-base leading-relaxed text-ink">{t("reportNote")}</p>
           </div>
+          </div>
         </div>
-
-        <ProductRecord product={product} />
+        <InfoSideCard className="lg:sticky lg:top-6" pack={pack} leafletHref={leaflet} />
       </div>
+
+      <ProductRecord product={product} />
     </article>
   );
 }
