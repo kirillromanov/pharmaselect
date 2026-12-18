@@ -14,6 +14,7 @@ const areaArt: Record<HomeAreaKey, string> = {
 
 export async function TherapeuticFocus() {
   const t = await getTranslations("home.areas");
+  const areas = await getTranslations("areas");
 
   return (
     <section aria-labelledby="home-areas-title" className="mx-auto max-w-page px-6 py-16 sm:py-24">
@@ -40,10 +41,10 @@ export async function TherapeuticFocus() {
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-bold leading-snug text-navy">
-                  {t(`${area.key}.title`)}
+                  {areas(`${area.key}.title`)}
                 </h3>
                 <p className="mt-3 flex-1 text-base leading-relaxed text-navy">
-                  {t(`${area.key}.body`)}
+                  {areas(`${area.key}.body`)}
                 </p>
                 <span className="mt-6 inline-flex items-center gap-2 text-base font-semibold text-teal">
                   {t("link")}
