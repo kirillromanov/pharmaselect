@@ -1,0 +1,47 @@
+import { Chip } from "@/components/ui/chip";
+import { Link } from "@/i18n/navigation";
+import { isTherapeuticAreaSlug, type TherapeuticAreaSlug } from "@/lib/areas";
+import { productMeta } from "@/lib/catalogue";
+import type { Product } from "@/lib/types/product";
+
+export type ProductCardLabels = Record<TherapeuticAreaSlug, string> & {
+  patient: string;
+  professional: string;
+};
+
+type ProductCardProps = {
+  product: Product;
+  labels: ProductCardLabels;
+  headingLevel?: "h2" | "h3";
+};
+
+export function ProductCard({ product, labels, headingLevel = "h2" }: ProductCardProps) {
+  const Heading = headingLevel;
+  const area = isTherapeuticAreaSlug(product.therapeuticArea)
+    ? labels[product.therapeuticArea]
+    : product.therapeuticArea;
+  const linkClass =
+    "text-base font-semibold text-teal underline decoration-teal/40 underline-offset-4 hover:decoration-teal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal";
+
+  return (
+    <article className="flex h-full flex-col rounded-card border border-line bg-white p-6">
+      <Chip className="self-start">{area}</Chip>
+      <Heading className="mt-5 text-xl font-bold leading-snug text-navy">{product.name}</Heading>
+      <p className="mt-3 text-base leading-relaxed text-ink">{productMeta(product)}</p>
+      <div className="mt-6 flex flex-1 flex-col justify-end">
+        <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5">
+          <Link href={`/products/${product.slug}/patient`} prefetch={false} className={linkClass}>
+            {labels.patient}
+          </Link>
+          <Link
+            href={`/products/${product.slug}/professional`}
+            prefetch={false}
+            className={linkClass}
+          >
+            {labels.professional}
+          </Link>
+        </div>
+      </div>
+    </article>
+  );
+}

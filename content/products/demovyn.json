@@ -1,0 +1,53 @@
+{
+  "name": "Demovyn",
+  "slug": "demovyn",
+  "activeIngredient": "[Placeholder: INN]",
+  "atc": "[Placeholder: ATC]",
+  "category": "[Placeholder: category]",
+  "route": "[Placeholder: route]",
+  "strengths": [
+    "[Placeholder: strength]"
+  ],
+  "packSizes": [
+    "[Placeholder: pack size]"
+  ],
+  "indications": "[Placeholder: indication.]",
+  "posology": "[Placeholder: posology.]",
+  "contraindications": "[Placeholder: contraindications.]",
+  "warnings": "[Placeholder: warnings.]",
+  "excipients": "[Placeholder: excipients.]",
+  "shelfLifeMonths": null,
+  "storage": "[Placeholder: storage conditions.]",
+  "retestPeriod": "[Placeholder: retest period]",
+  "approvalType": "[Placeholder: approval type.]",
+  "patient": {
+    "summary": "[Placeholder: what this fictional product is.]",
+    "howToTake": "[Placeholder: how to take.]",
+    "safety": "[Placeholder: safety information.]",
+    "faq": [],
+    "leaflet": null
+  },
+  "professional": {
+    "mechanism": "[Placeholder: mechanism.]",
+    "studies": [],
+    "references": [],
+    "documents": [],
+    "medInfoContact": "[Placeholder: medical information contact.]"
+  },
+  "revisionDate": "2026-12-18",
+  "version": "demo-1",
+  "form": "Capsules",
+  "therapeuticArea": "rheumatology",
+  "markets": [
+    {
+      "country": "Poland",
+      "status": "[Placeholder: market status.]",
+      "validUntil": null
+    },
+    {
+      "country": "Slovakia",
+      "status": "[Placeholder: market status.]",
+      "validUntil": null
+    }
+  ]
+}

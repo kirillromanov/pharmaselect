@@ -38,7 +38,7 @@ export const footerColumns = [
   },
 ] as const;
 
-/** Paths that exist in this phase. Later phases add product and area URLs. */
+/** Static paths. Area URLs are added in the sitemap from the area slugs. */
 export const publicPaths = [
   "/",
   "/styleguide",

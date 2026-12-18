@@ -1,12 +1,21 @@
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
-import { Chip } from "@/components/ui/chip";
+import { ProductGrid } from "@/components/product-grid";
 import { Link } from "@/i18n/navigation";
-import { homeAreas } from "@/lib/home";
+import { getProducts } from "@/lib/cms";
 
 export async function FeaturedProducts() {
   const t = await getTranslations("home.products");
-  const areas = await getTranslations("home.areas");
+  const areas = await getTranslations("areas");
+  const card = await getTranslations("productCard");
+  const products = await getProducts();
+  const labels = {
+    ophthalmology: areas("ophthalmology.title"),
+    rheumatology: areas("rheumatology.title"),
+    neurology: areas("neurology.title"),
+    patient: card("patient"),
+    professional: card("professional"),
+  };
 
   return (
     <section aria-labelledby="home-products-title" className="mx-auto max-w-page px-6 pb-16 sm:pb-24">
@@ -20,17 +29,7 @@ export async function FeaturedProducts() {
         <p className="mt-4 text-body text-navy">{t("intro")}</p>
       </div>
 
-      <ul className="mt-10 grid gap-4 md:grid-cols-3">
-        {homeAreas.map((area) => (
-          <li key={area.key} className="rounded-card border border-line bg-white p-6">
-            <Chip>{areas(`${area.key}.title`)}</Chip>
-            <h3 className="mt-5 text-xl font-bold leading-snug text-navy">
-              {t(`slots.${area.key}.name`)}
-            </h3>
-            <p className="mt-3 text-base leading-relaxed text-ink">{t(`slots.${area.key}.body`)}</p>
-          </li>
-        ))}
-      </ul>
+      <ProductGrid products={products} labels={labels} headingLevel="h3" className="mt-10" />
 
       <div className="mt-8">
         <Button asChild variant="outline">

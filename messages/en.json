@@ -101,37 +101,11 @@
     "areas": {
       "title": "Therapeutic focus",
       "intro": "Three specialist areas. Descriptions of treatment are not written yet.",
-      "link": "Therapeutic areas",
-      "ophthalmology": {
-        "title": "Ophthalmology",
-        "body": "[Placeholder: a description of the ophthalmology focus. This is not a treatment claim.]"
-      },
-      "rheumatology": {
-        "title": "Rheumatology",
-        "body": "[Placeholder: a description of the rheumatology focus. This is not a treatment claim.]"
-      },
-      "neurology": {
-        "title": "Neurology",
-        "body": "[Placeholder: a description of the neurology focus. This is not a treatment claim.]"
-      }
+      "link": "View products"
     },
     "products": {
       "title": "Featured products",
-      "intro": "[Placeholder: featured products are not listed yet. Names, ingredients, and indications are not invented here.]",
-      "slots": {
-        "ophthalmology": {
-          "name": "[Placeholder: product name]",
-          "body": "[Placeholder: short description.]"
-        },
-        "rheumatology": {
-          "name": "[Placeholder: product name]",
-          "body": "[Placeholder: short description.]"
-        },
-        "neurology": {
-          "name": "[Placeholder: product name]",
-          "body": "[Placeholder: short description.]"
-        }
-      },
+      "intro": "Fictional products from the catalogue. Ingredients and strengths are placeholders.",
       "cta": "Browse the catalogue"
     },
     "partner": {
@@ -163,6 +137,41 @@
       "cta": "All news"
     }
   },
+  "areas": {
+    "ophthalmology": {
+      "title": "Ophthalmology",
+      "body": "[Placeholder: a description of the ophthalmology focus. This is not a treatment claim.]"
+    },
+    "rheumatology": {
+      "title": "Rheumatology",
+      "body": "[Placeholder: a description of the rheumatology focus. This is not a treatment claim.]"
+    },
+    "neurology": {
+      "title": "Neurology",
+      "body": "[Placeholder: a description of the neurology focus. This is not a treatment claim.]"
+    }
+  },
+  "productCard": {
+    "patient": "Patient info",
+    "professional": "For professionals"
+  },
+  "catalogue": {
+    "intro": "Fictional products for this demo. Names are invented. Ingredients and strengths are placeholders. Countries are demo filter labels.",
+    "legend": "Filter products",
+    "search": "Search",
+    "searchPlaceholder": "Search by name",
+    "area": "Therapeutic area",
+    "form": "Form",
+    "country": "Country",
+    "allAreas": "All areas",
+    "allForms": "All forms",
+    "allCountries": "All countries",
+    "apply": "Search",
+    "clear": "Clear filters",
+    "count": "{count, plural, =0 {No products} one {# product} other {# products}}",
+    "emptyBody": "Try another name, area, form, or country.",
+    "loading": "Loading products"
+  },
   "placeholder": {
     "eyebrow": "Placeholder"
   },
@@ -174,13 +183,17 @@
     },
     "products": {
       "title": "Products",
-      "description": "[Placeholder: product catalogue.]",
-      "body": "[Placeholder: the catalogue will be added in a later phase. No products are listed yet.]"
+      "description": "Fictional product catalogue for the Pharmaselect demo. Medical details are placeholders."
     },
     "therapeuticAreas": {
       "title": "Therapeutic areas",
-      "description": "[Placeholder: therapeutic areas.]",
-      "body": "[Placeholder: therapeutic-area pages will be added in a later phase.]"
+      "description": "Ophthalmology, rheumatology, and neurology in the Pharmaselect demo. Treatment descriptions are placeholders.",
+      "intro": "Three specialist areas. Descriptions of treatment are placeholders.",
+      "count": "{count, plural, one {# product} other {# products}}",
+      "view": "View products",
+      "back": "All therapeutic areas",
+      "empty": "No products are listed in this area yet.",
+      "loading": "Loading"
     },
     "partners": {
       "title": "Partners",

@@ -1,6 +1,6 @@
 # Pharmaselect
 
-English front-end demo for the Pharmaselect corporate website. The app shell, style guide, and home page are in place. Later phases add the catalogue and product pages. Medical copy in this demo is placeholder text.
+English front-end demo for the Pharmaselect corporate website. The app shell, style guide, home page, and product catalogue are in place. Later phases add the patient and professional product pages. Medical copy in this demo is placeholder text.
 
 ## Run
 
@@ -24,12 +24,15 @@ Copy `.env.example` to `.env.local` when you need a public site URL or the previ
 
 | Path | What it is |
 | --- | --- |
-| `/` | Home page: hero, audience cards, company figures, therapeutic focus, featured-product placeholders, a partner call to action, and a news teaser. |
+| `/` | Home page. Featured products are read from the content layer. |
 | `/styleguide` | Color, type, buttons, chips, and tokens. |
-| `/about`, `/products`, `/therapeutic-areas`, `/partners`, `/quality-regulatory`, `/news`, `/careers`, `/contact` | Layout shells for later phases. |
+| `/products` | Catalogue with search and filters. Query parameters: `q`, `area`, `form`, `country`. |
+| `/therapeutic-areas` | Ophthalmology, rheumatology, and neurology. |
+| `/therapeutic-areas/[area]` | Products in one area. |
+| `/about`, `/partners`, `/quality-regulatory`, `/news`, `/careers`, `/contact` | Layout shells for later phases. |
 | `/privacy`, `/imprint`, `/disclaimer` | Legal shells. The copy is not a real policy. |
 
-Planned routes that are not built yet: `/therapeutic-areas/[area]`, `/products/[slug]`, `/products/[slug]/patient`, and `/products/[slug]/professional`.
+Planned routes that are not built yet: `/products/[slug]`, `/products/[slug]/patient`, and `/products/[slug]/professional`. Catalogue cards link to the patient and professional paths. Those addresses use the existing not-found page until that phase.
 
 ## Design tokens
 
@@ -57,14 +60,21 @@ UI strings are in `messages/en.json`. English URLs are unprefixed. To add a lang
 
 ## Content and WordPress
 
-`src/lib/cms.ts` is the only content reader. It loads `/content/products/*.json` when those files exist. This phase ships no product records. Clinical strings in those files must start with `[Placeholder:`.
+`src/lib/cms.ts` is the only content reader. It loads `/content/products/*.json`. The demo ships six fictional products, two in each therapeutic area. Clinical strings in those files must start with `[Placeholder:`. `getProducts` rejects a file that breaks that rule.
+
+Pages call these async functions and do not read the JSON themselves:
+
+- `getProducts(locale?)` returns every product, sorted by name.
+- `getProduct(slug, locale?)` returns one product, or `null`.
+- `getAreas(locale?)` returns ophthalmology, rheumatology, and neurology with a product count.
+
+`getProducts` is cached with `use cache` and `cacheLife("hours")`. `getProduct` and `getAreas` call it.
 
 To connect headless WordPress later:
 
 1. Model the same fields as `Product` in `src/lib/types/product.ts` with custom post types, ACF, and WPGraphQL.
-2. Replace the file reads inside `getProducts` and `getProductBySlug` with GraphQL calls.
-3. Leave page components on those functions so they do not talk to WordPress directly.
-4. Wrap the reader in `use cache` and `cacheLife("hours")` when a page starts rendering it.
+2. Replace the file reads inside `getProducts` with GraphQL calls. Keep the cache around that call.
+3. Leave page components on `getProducts`, `getProduct`, and `getAreas` so they do not talk to WordPress directly.
 
 The professional gate flag lives in `src/lib/compliance.ts` as `hcpGateEnabledByCountry`. It is empty in this phase.
 

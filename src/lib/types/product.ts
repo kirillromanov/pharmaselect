@@ -2,7 +2,6 @@
  * Product shape for `/content/products/*.json`.
  * Clinical strings must start with `[Placeholder:` so the demo never
  * presents invented medical facts as real. `getProducts` enforces that.
- * No product records are included in this phase.
  */
 export type ProductMarket = {
   country: string;
