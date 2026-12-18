@@ -1,13 +1,30 @@
 "use client";
 
+import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
-import { CONSENT_ATTRIBUTE, CONSENT_STORAGE_KEY } from "@/lib/consent";
+import {
+  CONSENT_ATTRIBUTE,
+  CONSENT_CHOICE_EVENT,
+  CONSENT_SETTINGS_EVENT,
+  CONSENT_STORAGE_KEY,
+  type ConsentChoice,
+} from "@/lib/consent";
 
 export function CookieBanner() {
   const t = useTranslations("cookie");
 
-  function choose(value: "all" | "essential") {
+  useEffect(() => {
+    function openSettings() {
+      document.documentElement.removeAttribute(CONSENT_ATTRIBUTE);
+      document.getElementById("cookie-essential")?.focus();
+    }
+
+    window.addEventListener(CONSENT_SETTINGS_EVENT, openSettings);
+    return () => window.removeEventListener(CONSENT_SETTINGS_EVENT, openSettings);
+  }, []);
+
+  function choose(value: ConsentChoice) {
     try {
       localStorage.setItem(CONSENT_STORAGE_KEY, value);
     } catch {
@@ -15,6 +32,7 @@ export function CookieBanner() {
     }
 
     document.documentElement.setAttribute(CONSENT_ATTRIBUTE, "set");
+    window.dispatchEvent(new CustomEvent<ConsentChoice>(CONSENT_CHOICE_EVENT, { detail: value }));
   }
 
   return (
@@ -30,7 +48,7 @@ export function CookieBanner() {
           <p className="mt-2 text-base leading-relaxed text-navy">{t("body")}</p>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row">
-          <Button type="button" variant="outline" onClick={() => choose("essential")}>
+          <Button id="cookie-essential" type="button" variant="outline" onClick={() => choose("essential")}>
             {t("essential")}
           </Button>
           <Button type="button" onClick={() => choose("all")}>

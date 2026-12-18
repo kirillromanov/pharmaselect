@@ -41,6 +41,7 @@
     "explore": "Explore",
     "legal": "Legal",
     "styleguide": "Style guide",
+    "cookieSettings": "Cookie settings",
     "rights": "© 2026 Pharmaselect. Demo site."
   },
   "shell": {
@@ -370,7 +371,7 @@
       "storesTitle": "What this demo stores",
       "storesBody": "The cookie choice and the dismissed demo notice stay in this browser. Confirming the healthcare professional gate stores an acknowledgement cookie. Professional text is not included in the page until that cookie is present.",
       "cookiesTitle": "What this demo does not do",
-      "cookiesBody": "[Placeholder: this demo does not describe analytics, advertising, or a recipient list. No analytics cookies are set by the pages in this demo.]",
+      "cookiesBody": "[Placeholder: this is not a privacy policy. The cookie choice is stored on this device. A measurement script is added only after Accept, and only when an analytics id is configured. No provider is named.]",
       "rightsTitle": "Your choices",
       "rightsBody": "[Placeholder: access, deletion, and other data-subject rights are not stated.]",
       "contactTitle": "Contact",
@@ -439,10 +440,20 @@
     "title": "Page not found",
     "body": "That address is not part of this demo."
   },
+  "sideCard": {
+    "title": "At a glance",
+    "packTitle": "Pack",
+    "pvTitle": "Pharmacovigilance",
+    "pvBody": "[Placeholder: pharmacovigilance contact.]",
+    "leafletTitle": "Leaflet",
+    "leaflet": "Open the leaflet file",
+    "leafletMissing": "[Placeholder: a leaflet is not linked.]",
+    "areaPack": "[Placeholder: pack size.]"
+  },
   "cookie": {
     "region": "Cookie notice",
     "title": "Cookies",
-    "body": "[Placeholder: this demo stores your cookie choice on this device. It does not set analytics or advertising cookies.]",
+    "body": "[Placeholder: this notice is not a privacy policy. Essential only stores your choice on this device. Accept allows a measurement script when an analytics id is configured. No script is added before you choose.]",
     "accept": "Accept",
     "essential": "Essential only"
   },

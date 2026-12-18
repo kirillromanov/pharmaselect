@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { BrandMark } from "@/components/brand-mark";
+import { CookieSettingsButton } from "@/components/cookie-settings-button";
 import { Link } from "@/i18n/navigation";
 import { footerColumns } from "@/lib/routes";
 
@@ -42,6 +43,11 @@ export async function SiteFooter() {
                     </Link>
                   </li>
                 ))}
+                {column.titleKey === "legal" ? (
+                  <li>
+                    <CookieSettingsButton className="text-left text-base text-cloud underline-offset-4 hover:text-aqua hover:underline" />
+                  </li>
+                ) : null}
               </ul>
             </nav>
           ))}
