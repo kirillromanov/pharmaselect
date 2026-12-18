@@ -3,11 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev -p 3100",
+    "dev": "next dev -p 3200",
     "prebuild": "node scripts/check-tokens.mjs",
     "build": "next build",
-    "start": "next start -p 3100",
+    "start": "next start -p 3200",
     "lint": "eslint",
+    "typecheck": "tsc --noEmit",
     "check:tokens": "node scripts/check-tokens.mjs"
   },
   "dependencies": {

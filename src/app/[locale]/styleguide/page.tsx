@@ -4,6 +4,7 @@ import { assertLocale } from "@/i18n/locale";
 import { SafetyNote } from "@/components/safety-note";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/chip";
+import { pageMetadata } from "@/lib/page-meta";
 import { palette } from "@/lib/tokens";
 
 type Props = {
@@ -24,10 +25,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale: assertLocale(locale), namespace: "styleguide" });
 
-  return {
+  return pageMetadata({
     title: t("title"),
     description: t("description"),
-  };
+    path: "/styleguide",
+  });
 }
 
 export default async function StyleGuidePage() {

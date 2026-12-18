@@ -1,58 +1,62 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useState } from "react";
 import { Stethoscope } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { HCP_ACKNOWLEDGED, HCP_ATTRIBUTE, HCP_STORAGE_KEY } from "@/lib/hcp";
+import { acknowledgeHcp } from "@/lib/acknowledge-hcp";
+import { HCP_FOCUS_KEY } from "@/lib/hcp";
 
 type HcpGateProps = {
   slug: string;
   country: string;
-  children: ReactNode;
 };
 
-export function HcpGate({ slug, country, children }: HcpGateProps) {
+export function HcpGate({ slug, country }: HcpGateProps) {
   const t = useTranslations("product.gate");
+  const router = useRouter();
+  const [pending, setPending] = useState(false);
 
-  function confirm() {
+  async function confirm() {
+    setPending(true);
+
     try {
-      localStorage.setItem(HCP_STORAGE_KEY, HCP_ACKNOWLEDGED);
+      sessionStorage.setItem(HCP_FOCUS_KEY, "yes");
     } catch {
-      // The dossier still opens for this view if storage is blocked.
+      // Focus stays where it is if storage is blocked.
     }
 
-    document.documentElement.setAttribute(HCP_ATTRIBUTE, HCP_ACKNOWLEDGED);
-    document.getElementById("professional-dossier")?.focus();
+    try {
+      await acknowledgeHcp();
+      router.refresh();
+    } catch {
+      setPending(false);
+    }
   }
 
   return (
-    <>
-      <section className="hcp-gate mx-auto w-full max-w-page px-6" aria-labelledby="hcp-gate-title">
-        <div className="max-w-3xl rounded-card border border-line bg-white px-6 py-10 sm:px-10">
-          <span className="flex size-12 items-center justify-center rounded-full bg-mint text-navy">
-            <Stethoscope aria-hidden="true" className="size-6" />
-          </span>
-          <h2 id="hcp-gate-title" className="mt-6 text-[2rem] font-bold leading-headline text-navy">
-            {t("title")}
-          </h2>
-          <p className="mt-4 text-body text-navy">{t("body")}</p>
-          <p className="mt-4 text-base leading-relaxed text-ink">{t("country", { country })}</p>
-          <p className="mt-2 text-base leading-relaxed text-ink">{t("remember")}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button type="button" onClick={confirm}>
-              {t("confirm")}
-            </Button>
-            <Button asChild variant="outline">
-              <Link href={`/products/${slug}/patient`}>{t("patient")}</Link>
-            </Button>
-          </div>
+    <section className="mx-auto w-full max-w-page px-6" aria-labelledby="hcp-gate-title">
+      <div className="max-w-3xl rounded-card border border-line bg-white px-6 py-10 sm:px-10">
+        <span className="flex size-12 items-center justify-center rounded-full bg-mint text-navy">
+          <Stethoscope aria-hidden="true" className="size-6" />
+        </span>
+        <h2 id="hcp-gate-title" className="mt-6 text-[2rem] font-bold leading-headline text-navy">
+          {t("title")}
+        </h2>
+        <p className="mt-4 text-body text-navy">{t("body")}</p>
+        <p className="mt-4 text-base leading-relaxed text-ink">{t("country", { country })}</p>
+        <p className="mt-2 text-base leading-relaxed text-ink">{t("remember")}</p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Button type="button" onClick={confirm} disabled={pending}>
+            {pending ? t("pending") : t("confirm")}
+          </Button>
+          <Button asChild variant="outline">
+            <Link href={`/products/${slug}/patient`}>{t("patient")}</Link>
+          </Button>
         </div>
-      </section>
-      <div id="professional-dossier" tabIndex={-1} className="hcp-body scroll-mt-24">
-        {children}
       </div>
-    </>
+    </section>
   );
 }

@@ -8,6 +8,7 @@ import { RoleSelector } from "@/components/home/role-selector";
 import { StatsBand } from "@/components/home/stats-band";
 import { TherapeuticFocus } from "@/components/home/therapeutic-focus";
 import { assertLocale } from "@/i18n/locale";
+import { pageMetadata } from "@/lib/page-meta";
 import "@/components/home/home.css";
 
 type Props = {
@@ -21,9 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     namespace: "home",
   });
 
-  return {
+  return pageMetadata({
     description: t("description"),
-  };
+    path: "/",
+  });
 }
 
 export default function HomePage() {

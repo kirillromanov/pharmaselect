@@ -17,7 +17,5 @@ export const homeAreas = therapeuticAreaSlugs.map((key) => ({
   href: `/therapeutic-areas/${key}` as const,
 }));
 
-export const homeNewsSlots = ["one", "two", "three"] as const;
-
 export type HomeRoleKey = (typeof homeRoles)[number]["key"];
 export type HomeAreaKey = TherapeuticAreaSlug;

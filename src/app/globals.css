@@ -244,11 +244,7 @@ html[data-cookie-choice] .cookie-banner {
   display: none;
 }
 
-html[data-hcp-ack="yes"] .hcp-gate {
-  display: none;
-}
-
-html:not([data-hcp-ack="yes"]) .hcp-body {
+html[data-demo-ribbon="dismissed"] .demo-ribbon {
   display: none;
 }
 

@@ -1,10 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
-import { homeNewsSlots } from "@/lib/home";
+import { getNews } from "@/lib/cms";
 
 export async function NewsTeaser() {
   const t = await getTranslations("home.news");
+  const articles = await getNews();
 
   return (
     <section aria-labelledby="home-news-title" className="mx-auto max-w-page px-6 pb-20 sm:pb-28">
@@ -19,13 +20,18 @@ export async function NewsTeaser() {
       </div>
 
       <ul className="mt-10 grid gap-4 md:grid-cols-3">
-        {homeNewsSlots.map((slot) => (
-          <li key={slot} className="rounded-card border border-line bg-white p-6">
-            <p className="text-sm font-semibold text-teal">{t(`items.${slot}.kicker`)}</p>
+        {articles.slice(0, 3).map((article) => (
+          <li key={article.slug} className="rounded-card border border-line bg-white p-6">
+            <p className="text-sm font-semibold text-teal">{article.dateLabel}</p>
             <h3 className="mt-3 text-xl font-bold leading-snug text-navy">
-              {t(`items.${slot}.headline`)}
+              <Link
+                href={`/news/${article.slug}`}
+                className="text-navy underline decoration-transparent underline-offset-4 hover:decoration-teal"
+              >
+                {article.title}
+              </Link>
             </h3>
-            <p className="mt-3 text-base leading-relaxed text-ink">{t(`items.${slot}.body`)}</p>
+            <p className="mt-3 text-base leading-relaxed text-ink">{article.summary}</p>
           </li>
         ))}
       </ul>

@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { assertLocale } from "@/i18n/locale";
 import { getAreas } from "@/lib/cms";
+import { pageMetadata } from "@/lib/page-meta";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -16,10 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     namespace: "pages.therapeuticAreas",
   });
 
-  return {
+  return pageMetadata({
     title: t("title"),
     description: t("description"),
-  };
+    path: "/therapeutic-areas",
+  });
 }
 
 export default async function TherapeuticAreasPage() {
