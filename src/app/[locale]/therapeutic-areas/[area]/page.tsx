@@ -7,6 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { assertLocale } from "@/i18n/locale";
 import { isTherapeuticAreaSlug, therapeuticAreaSlugs } from "@/lib/areas";
 import { getProducts } from "@/lib/cms";
+import { pageMetadata } from "@/lib/page-meta";
 
 type Props = {
   params: Promise<{ locale: string; area: string }>;
@@ -30,10 +31,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     namespace: "pages.therapeuticAreas",
   });
 
-  return {
+  return pageMetadata({
     title: areas(`${area}.title`),
     description: page("description"),
-  };
+    path: `/therapeutic-areas/${area}`,
+  });
 }
 
 export default function TherapeuticAreaPage({ params }: Props) {

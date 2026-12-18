@@ -21,7 +21,7 @@
   "retestPeriod": "[Placeholder: retest period]",
   "approvalType": "[Placeholder: approval type.]",
   "patient": {
-    "summary": "[Placeholder: what this fictional product is.]",
+    "summary": "[Placeholder: what this product is.]",
     "howToTake": "[Placeholder: how to take.]",
     "safety": "[Placeholder: safety information.]",
     "faq": [

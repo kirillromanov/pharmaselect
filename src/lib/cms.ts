@@ -10,9 +10,11 @@ import {
   type TherapeuticArea,
 } from "@/lib/areas";
 import { routing } from "@/i18n/routing";
+import type { NewsArticle } from "@/lib/types/news";
 import type { Product } from "@/lib/types/product";
 
 const productsDirectory = path.join(process.cwd(), "content", "products");
+const newsDirectory = path.join(process.cwd(), "content", "news");
 const placeholderPrefix = "[Placeholder:";
 
 export { hcpGateEnabledByCountry };
@@ -75,6 +77,48 @@ export async function getAreas(locale: string = routing.defaultLocale): Promise<
     slug,
     productCount: products.filter((product) => product.therapeuticArea === slug).length,
   }));
+}
+
+export async function getNews(locale: string = routing.defaultLocale) {
+  "use cache";
+  cacheLife("hours");
+
+  let entries: string[] = [];
+
+  try {
+    entries = await readdir(newsDirectory);
+  } catch (error) {
+    if (isMissingDirectory(error)) {
+      return [];
+    }
+
+    throw error;
+  }
+
+  const files = entries.filter((name) => name.endsWith(".json")).sort();
+  const articles: NewsArticle[] = [];
+  const slugs = new Set<string>();
+
+  for (const file of files) {
+    const filePath = path.join(newsDirectory, file);
+    const raw = await readFile(filePath, "utf8");
+    const parsed: unknown = JSON.parse(raw);
+    assertNews(parsed, file);
+
+    if (slugs.has(parsed.slug)) {
+      throw new Error(`${file} reuses the news slug "${parsed.slug}".`);
+    }
+
+    slugs.add(parsed.slug);
+    articles.push(parsed);
+  }
+
+  return articles.sort((a, b) => a.slug.localeCompare(b.slug, locale));
+}
+
+export async function getNewsArticle(slug: string, locale: string = routing.defaultLocale) {
+  const articles = await getNews(locale);
+  return articles.find((article) => article.slug === slug) ?? null;
 }
 
 function isMissingDirectory(error: unknown) {
@@ -171,6 +215,30 @@ function assertProduct(value: unknown, file: string): asserts value is Product {
   for (const reference of product.professional?.references ?? []) {
     requirePlaceholder(reference.title, file);
     requirePlaceholder(reference.citation, file);
+  }
+}
+
+function assertNews(value: unknown, file: string): asserts value is NewsArticle {
+  if (!value || typeof value !== "object") {
+    throw new Error(`${file} is not a news article.`);
+  }
+
+  const article = value as NewsArticle;
+
+  if (typeof article.slug !== "string" || !/^[a-z0-9-]+$/.test(article.slug)) {
+    throw new Error(`${file} needs a news slug.`);
+  }
+
+  requirePlaceholder(article.dateLabel, file);
+  requirePlaceholder(article.title, file);
+  requirePlaceholder(article.summary, file);
+
+  if (!Array.isArray(article.body) || article.body.length === 0) {
+    throw new Error(`${file} needs a body.`);
+  }
+
+  for (const paragraph of article.body) {
+    requirePlaceholder(paragraph, file);
   }
 }
 

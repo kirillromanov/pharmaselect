@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { CatalogueResults } from "@/components/catalogue/catalogue-results";
 import { assertLocale } from "@/i18n/locale";
+import { pageMetadata } from "@/lib/page-meta";
 
 type Props = {
   params: Promise<{ locale: string }>;
@@ -16,10 +17,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     namespace: "pages.products",
   });
 
-  return {
+  return pageMetadata({
     title: t("title"),
     description: t("description"),
-  };
+    path: "/products",
+  });
 }
 
 export default async function ProductsPage({ searchParams }: Props) {

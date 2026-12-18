@@ -8,6 +8,11 @@
   "a11y": {
     "skip": "Skip to content"
   },
+  "demoRibbon": {
+    "title": "Demo content",
+    "body": "Product names on this site are invented, and medical fields are marked as placeholders.",
+    "dismiss": "Dismiss demo notice"
+  },
   "brand": {
     "wordmark": "PHARMASELECT",
     "home": "Pharmaselect home"
@@ -36,8 +41,7 @@
     "explore": "Explore",
     "legal": "Legal",
     "styleguide": "Style guide",
-    "rights": "© 2026 Pharmaselect. Demo site.",
-    "medical": "Medical content in this demo is placeholder copy."
+    "rights": "© 2026 Pharmaselect. Demo site."
   },
   "shell": {
     "eyebrow": "Pharmaselect",
@@ -78,7 +82,7 @@
       },
       "authorities": {
         "title": "Authorities",
-        "body": "[Placeholder: quality and regulatory material is not published in this demo. No registrations are stated.]",
+        "body": "[Placeholder: no registrations or certificates are stated.]",
         "link": "Quality & Regulatory"
       },
       "partners": {
@@ -105,7 +109,7 @@
     },
     "products": {
       "title": "Featured products",
-      "intro": "Fictional products from the catalogue. Ingredients and strengths are placeholders.",
+      "intro": "A selection from the catalogue.",
       "cta": "Browse the catalogue"
     },
     "partner": {
@@ -116,7 +120,7 @@
     },
     "news": {
       "title": "News",
-      "intro": "[Placeholder: no news is published in this demo.]",
+      "intro": "Recent notes.",
       "items": {
         "one": {
           "kicker": "[Placeholder: date]",
@@ -161,7 +165,7 @@
     "breadcrumb": "Breadcrumb",
     "products": "Products",
     "hubEyebrow": "Product",
-    "hubIntro": "{name} is a fictional product in this demo. The details below are placeholders.",
+    "hubIntro": "Patient and professional information for {name}.",
     "passportTitle": "Product passport",
     "chooseView": "Choose a view",
     "patientView": "Patient",
@@ -209,7 +213,7 @@
       "excipients": "Excipients"
     },
     "notStated": "[Placeholder: not stated.]",
-    "evidenceCaption": "[Placeholder: these bars are not study results.]",
+    "evidenceCaption": "[Placeholder: no study results are shown.]",
     "evidenceEmpty": "[Placeholder: no studies are listed.]",
     "doiLink": "DOI",
     "doiUnavailable": "DOI: [Placeholder: not published in this demo.]",
@@ -233,13 +237,14 @@
       "title": "Healthcare professional information",
       "body": "The next section is written for healthcare professionals. This is a demo, and the text is placeholder copy. It is not a prescribing recommendation.",
       "confirm": "I am a healthcare professional",
+      "pending": "Saving",
       "patient": "Read patient information",
-      "remember": "This choice is saved on this device.",
+      "remember": "This choice is saved in a cookie on this device. The professional text is loaded only after that.",
       "country": "Shown because the {country} setting turns this gate on."
     }
   },
   "catalogue": {
-    "intro": "Fictional products for this demo. Names are invented. Ingredients and strengths are placeholders. Countries are demo filter labels.",
+    "intro": "Search by name, therapeutic area, form, or country.",
     "legend": "Filter products",
     "search": "Search",
     "searchPlaceholder": "Search by name",
@@ -261,12 +266,21 @@
   "pages": {
     "about": {
       "title": "About us",
-      "description": "[Placeholder: about Pharmaselect.]",
-      "body": "[Placeholder: this page will be written in a later phase.]"
+      "description": "Pharmaselect is a Vienna-based company working in ophthalmology, rheumatology, and neurology.",
+      "eyebrow": "Company",
+      "lede": "Pharmaselect is based in Vienna and works in ophthalmology, rheumatology, and neurology, including hospital niche products.",
+      "whoTitle": "Who we are",
+      "whoBody": "The company is based in Vienna. This page introduces the organisation. It does not describe how a medicine works.",
+      "whereTitle": "Where we work",
+      "whereBody": "Nine countries in Central and Eastern Europe. Distribution partnerships are sought for Western Europe, with further interest in Australia, New Zealand, Canada, and the Middle East and North Africa.",
+      "focusTitle": "Therapeutic focus",
+      "focusBody": "[Placeholder: descriptions of treatment in ophthalmology, rheumatology, and neurology are not written here.]",
+      "limitsTitle": "What is not stated",
+      "limitsBody": "[Placeholder: company history, ownership, and figures beyond the facts on this site are not written here.]"
     },
     "products": {
       "title": "Products",
-      "description": "Fictional product catalogue for the Pharmaselect demo. Medical details are placeholders."
+      "description": "Search the product catalogue by name, therapeutic area, form, or country."
     },
     "therapeuticAreas": {
       "title": "Therapeutic areas",
@@ -280,43 +294,145 @@
     },
     "partners": {
       "title": "Partners",
-      "description": "[Placeholder: partnership information.]",
-      "body": "[Placeholder: partner information will be added in a later phase.]"
+      "description": "Distribution partnerships and an enquiry form. The form does not send a message.",
+      "eyebrow": "Business partners",
+      "lede": "Pharmaselect is seeking distribution partners for Western Europe, and is looking toward Australia, New Zealand, Canada, and the Middle East and North Africa.",
+      "seekTitle": "What a conversation can cover",
+      "seekBody": "[Placeholder: partnership terms, territories, and commercial conditions are not stated.]"
     },
     "quality": {
       "title": "Quality & Regulatory",
-      "description": "[Placeholder: quality and regulatory information.]",
-      "body": "[Placeholder: quality and regulatory content will be added in a later phase. No registrations are stated here.]"
+      "description": "Quality, pharmacovigilance, and regulatory sections. Registrations are not listed.",
+      "eyebrow": "Authorities",
+      "lede": "[Placeholder: this page does not list marketing authorisations, certificates, or inspection outcomes.]",
+      "systemTitle": "Quality system",
+      "systemBody": "[Placeholder: a description of the quality system will be placed here.]",
+      "safetyTitle": "Pharmacovigilance",
+      "safetyBody": "[Placeholder: a reporting route is not listed. This is not a safety instruction.]",
+      "regulatoryTitle": "Regulatory affairs",
+      "regulatoryBody": "[Placeholder: no registrations, procedures, or authority names are stated.]",
+      "documentsTitle": "Documents",
+      "documentsBody": "[Placeholder: certificates and regulatory files are not available in this demo.]",
+      "contactLink": "Contact"
     },
     "news": {
       "title": "News",
-      "description": "[Placeholder: news.]",
-      "body": "[Placeholder: news will be added in a later phase.]"
+      "description": "Notes from Pharmaselect. Each item is a placeholder and is not an announcement.",
+      "eyebrow": "Notes",
+      "lede": "Short notes. Each item is a placeholder and is not an announcement.",
+      "empty": "[Placeholder: no notes are listed.]",
+      "read": "Read note",
+      "back": "All news"
     },
     "careers": {
       "title": "Careers",
-      "description": "[Placeholder: careers.]",
-      "body": "[Placeholder: careers content will be added in a later phase.]"
+      "description": "How to ask about a role, and placeholder openings.",
+      "eyebrow": "Company",
+      "lede": "[Placeholder: a description of working at Pharmaselect is not written yet.]",
+      "howTitle": "How to ask about a role",
+      "howBody": "[Placeholder: applications are not accepted through this demo.]",
+      "contactLink": "Contact",
+      "openTitle": "Openings",
+      "openBody": "[Placeholder: no vacancies are listed. The cards below show where a role will go.]",
+      "roles": {
+        "one": {
+          "title": "[Placeholder: role title]",
+          "location": "[Placeholder: location]",
+          "summary": "[Placeholder: a short description of the role. No duties are stated.]"
+        },
+        "two": {
+          "title": "[Placeholder: second role title]",
+          "location": "[Placeholder: location]",
+          "summary": "[Placeholder: a short description of the role. No duties are stated.]"
+        }
+      }
     },
     "contact": {
       "title": "Contact",
-      "description": "[Placeholder: contact details.]",
-      "body": "[Placeholder: contact details and the enquiry form will be added in a later phase.]"
+      "description": "Contact routes. Street address, phone, and email are placeholders.",
+      "eyebrow": "Company",
+      "lede": "Vienna is the headquarters. Street address, phone, and email are not listed yet.",
+      "officeTitle": "Office",
+      "officeBody": "[Placeholder: street address, postal code, and phone.]",
+      "generalTitle": "General",
+      "generalBody": "[Placeholder: a general email address.]",
+      "partnerTitle": "Partners",
+      "partnerBody": "Partnership questions use the enquiry form. The form does not send a message.",
+      "partnerLink": "Open the enquiry form",
+      "safetyTitle": "Pharmacovigilance",
+      "safetyBody": "[Placeholder: a reporting contact is not listed. This is not a safety instruction.]"
     },
     "privacy": {
       "title": "Privacy",
-      "description": "[Placeholder: privacy notice.]",
-      "body": "[Placeholder: this is not a privacy notice. Legal text will be added in a later phase.]"
+      "description": "What this demo stores in the browser. This is not a privacy notice.",
+      "eyebrow": "Legal",
+      "lede": "[Placeholder: this is not a privacy notice. Legal bases and retention periods are not stated.]",
+      "storesTitle": "What this demo stores",
+      "storesBody": "The cookie choice and the dismissed demo notice stay in this browser. Confirming the healthcare professional gate stores an acknowledgement cookie. Professional text is not included in the page until that cookie is present.",
+      "cookiesTitle": "What this demo does not do",
+      "cookiesBody": "[Placeholder: this demo does not describe analytics, advertising, or a recipient list. No analytics cookies are set by the pages in this demo.]",
+      "rightsTitle": "Your choices",
+      "rightsBody": "[Placeholder: access, deletion, and other data-subject rights are not stated.]",
+      "contactTitle": "Contact",
+      "contactBody": "[Placeholder: a privacy contact is not listed.]"
     },
     "imprint": {
       "title": "Imprint",
-      "description": "[Placeholder: imprint.]",
-      "body": "[Placeholder: this is not an imprint. Company registration details are not invented here and will be added in a later phase.]"
+      "description": "Imprint structure. Registration details are placeholders.",
+      "eyebrow": "Legal",
+      "lede": "[Placeholder: this is not a legal imprint. Registration details are not invented here.]",
+      "providerTitle": "Provider",
+      "providerBody": "[Placeholder: legal name of the provider.]",
+      "addressTitle": "Address",
+      "addressBody": "Vienna. [Placeholder: street address and postal code are not listed.]",
+      "contactTitle": "Contact",
+      "contactBody": "[Placeholder: phone and email are not listed.]",
+      "registerTitle": "Register",
+      "registerBody": "[Placeholder: commercial register, registration number, and VAT are not listed.]"
     },
     "disclaimer": {
       "title": "Disclaimer",
-      "description": "[Placeholder: disclaimer.]",
-      "body": "[Placeholder: this is not a medical or legal disclaimer. The text will be added in a later phase.]"
+      "description": "Disclaimer structure for the demo. This is not medical or legal advice.",
+      "eyebrow": "Legal",
+      "lede": "[Placeholder: this is not a medical or legal disclaimer.]",
+      "medicalTitle": "Medical information",
+      "medicalBody": "[Placeholder: pages on this site are not medical advice, a leaflet, or a prescribing text.]",
+      "professionalTitle": "Professional pages",
+      "professionalBody": "[Placeholder: professional pages are for healthcare professionals and are not a recommendation to prescribe.]",
+      "productsTitle": "Products",
+      "productsBody": "[Placeholder: product pages are not labelling and do not state regulatory status.]",
+      "liabilityTitle": "Liability",
+      "liabilityBody": "[Placeholder: liability terms are not stated.]"
+    }
+  },
+  "partnersForm": {
+    "title": "Enquiry",
+    "intro": "This form checks the fields in the browser. It does not send or store the enquiry.",
+    "name": "Name",
+    "organisation": "Organisation",
+    "email": "Work email",
+    "country": "Country or region",
+    "interest": "Subject",
+    "interestPlaceholder": "Choose a subject",
+    "interests": {
+      "distribution": "Distribution partnership",
+      "regulatory": "Regulatory question",
+      "other": "Something else"
+    },
+    "message": "Message",
+    "confirm": "I understand this demo form does not send the enquiry and is not a channel for reporting a side effect.",
+    "submit": "Submit enquiry",
+    "successTitle": "Enquiry checked",
+    "successBody": "[Placeholder: nothing was sent or stored. A later phase can connect this form.]",
+    "again": "Write another enquiry",
+    "errors": {
+      "name": "Enter your name.",
+      "organisation": "Enter the organisation.",
+      "email": "Enter a valid email address.",
+      "country": "Enter a country or region.",
+      "interest": "Choose a subject.",
+      "message": "Enter a message of at least 20 characters.",
+      "confirm": "Confirm that this form does not send the enquiry."
     }
   },
   "notFound": {

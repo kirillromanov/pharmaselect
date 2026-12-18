@@ -1,12 +1,12 @@
 import type { MetadataRoute } from "next";
 import { therapeuticAreaSlugs } from "@/lib/areas";
-import { getProducts } from "@/lib/cms";
+import { getNews, getProducts } from "@/lib/cms";
 import { publicPaths } from "@/lib/routes";
 import { getSiteUrl } from "@/lib/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
-  const products = await getProducts();
+  const [products, news] = await Promise.all([getProducts(), getNews()]);
   const paths = [
     ...publicPaths,
     ...therapeuticAreaSlugs.map((area) => `/therapeutic-areas/${area}`),
@@ -15,6 +15,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       `/products/${product.slug}/patient`,
       `/products/${product.slug}/professional`,
     ]),
+    ...news.map((article) => `/news/${article.slug}`),
   ];
 
   return paths.map((path) => ({

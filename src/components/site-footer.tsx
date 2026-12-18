@@ -51,7 +51,6 @@ export async function SiteFooter() {
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-page flex-col gap-3 px-6 py-6 text-sm leading-6 sm:flex-row sm:items-center sm:justify-between">
           <p>{t("rights")}</p>
-          <p>{t("medical")}</p>
           <Link
             href="/styleguide"
             className="text-aqua underline-offset-4 hover:underline"
