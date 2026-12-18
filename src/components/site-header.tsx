@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
+import { X } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
 import { PrimaryLinks } from "@/components/primary-links";
 import { Button } from "@/components/ui/button";
@@ -26,6 +27,48 @@ export function SiteHeader() {
   useEffect(() => {
     dialogRef.current?.close();
   }, [pathname]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const body = document.body;
+
+    if (!open) {
+      root.removeAttribute("data-nav-open");
+      return;
+    }
+
+    const scrollY = window.scrollY;
+    root.setAttribute("data-nav-open", "");
+    body.style.position = "fixed";
+    body.style.top = `-${scrollY}px`;
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+
+    return () => {
+      root.removeAttribute("data-nav-open");
+      body.style.position = "";
+      body.style.top = "";
+      body.style.left = "";
+      body.style.right = "";
+      body.style.width = "";
+      window.scrollTo(0, scrollY);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && dialog.open) {
+        dialog.close();
+      }
+    };
+
+    dialog.addEventListener("keydown", onKeyDown);
+    return () => dialog.removeEventListener("keydown", onKeyDown);
+  }, []);
 
   useEffect(() => {
     const media = window.matchMedia("(min-width: 80rem)");
@@ -100,13 +143,19 @@ export function SiteHeader() {
           }
         }}
       >
-        <div className="flex h-full flex-col">
+        <div className="flex min-h-full w-full flex-1 flex-col">
           <div className="flex items-center justify-between border-b border-line px-6 py-5">
             <p id="mobile-nav-title" className="font-semibold text-navy">
               {t("menu")}
             </p>
-            <Button type="button" variant="outline" size="sm" onClick={closeMenu}>
-              {t("closeMenu")}
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={closeMenu}
+              aria-label={t("closeMenu")}
+            >
+              <X aria-hidden="true" />
             </Button>
           </div>
           <nav aria-label={t("primary")} className="px-6 py-6">
@@ -115,6 +164,7 @@ export function SiteHeader() {
               currentPath={pathname}
               className="flex flex-col gap-4"
               linkClassName="text-lg"
+              onNavigate={closeMenu}
             />
           </nav>
           <div className="mt-auto border-t border-line px-6 py-6 sm:hidden">

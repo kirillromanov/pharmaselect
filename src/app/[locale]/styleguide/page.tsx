@@ -49,7 +49,7 @@ export default async function StyleGuidePage() {
       </header>
 
       <section aria-labelledby="palette-heading" className="rounded-card border border-line bg-white p-6 sm:p-8">
-        <h2 id="palette-heading" className="text-sm font-semibold tracking-[0.14em] text-navy">
+        <h2 id="palette-heading" className="text-sm font-bold tracking-[0.14em] text-navy">
           {t("paletteHeading")}
         </h2>
         <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4 xl:grid-cols-7">
@@ -74,7 +74,7 @@ export default async function StyleGuidePage() {
       </section>
 
       <section aria-labelledby="type-heading" className="rounded-card border border-line bg-white p-6 sm:p-8">
-        <h2 id="type-heading" className="text-sm font-semibold tracking-[0.14em] text-navy">
+        <h2 id="type-heading" className="text-sm font-bold tracking-[0.14em] text-navy">
           {t("typeHeading")}
         </h2>
 
@@ -82,7 +82,7 @@ export default async function StyleGuidePage() {
           <div className="space-y-8">
             <div>
               <p className="text-sm text-ink">{t("headlineMeta")}</p>
-              <p className="mt-3 text-headline text-navy">{t("headlineSample")}</p>
+              <p className="mt-3 text-headline font-bold text-navy">{t("headlineSample")}</p>
             </div>
             <div>
               <p className="text-sm text-ink">{t("bodyMeta")}</p>
@@ -124,7 +124,7 @@ export default async function StyleGuidePage() {
 
       <section aria-labelledby="tokens-heading" className="grid gap-6 lg:grid-cols-2">
         <div className="rounded-card border border-line bg-white p-6 sm:p-8">
-          <h2 id="tokens-heading" className="text-sm font-semibold tracking-[0.14em] text-navy">
+          <h2 id="tokens-heading" className="text-sm font-bold tracking-[0.14em] text-navy">
             {t("tokensHeading")}
           </h2>
           <dl className="mt-6 divide-y divide-line">

@@ -134,7 +134,7 @@
       "amber": "Safety notes"
     },
     "headlineSample": "A calm headline for the corporate site",
-    "headlineMeta": "Headline · 44px on large screens · line height 1.15",
+    "headlineMeta": "Headline · 56px on large screens · weight 700 · line height 1.08",
     "bodySample": "Body text is set near 18 pixels with an open line height, so longer passages stay comfortable to read. Use this size for introductions and for explanations people need to take in slowly.",
     "bodyMeta": "Body · 18px · line height 1.65",
     "smallSample": "Labels and captions stay smaller, in the same family, with the same calm rhythm.",
@@ -160,7 +160,7 @@
     "tokenFont": "Typeface",
     "tokenFontValue": "Source Sans 3",
     "tokenHeadline": "Headline",
-    "tokenHeadlineValue": "44px / 1.15",
+    "tokenHeadlineValue": "56px / 700 / 1.08",
     "tokenBody": "Body",
     "tokenBodyValue": "18px / 1.65",
     "tokenRadius": "Card radius",

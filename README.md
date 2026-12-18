@@ -6,16 +6,16 @@ English front-end demo for the Pharmaselect corporate website. Phase 1 is the ap
 
 ```bash
 npm install
-npm run dev
+npm run dev -- -p 3100
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The style guide is at [http://localhost:3000/styleguide](http://localhost:3000/styleguide).
+Open [http://localhost:3100](http://localhost:3100). The style guide is at [http://localhost:3100/styleguide](http://localhost:3100/styleguide).
 
 ```bash
 npm run check:tokens
 npm run lint
 npm run build
-npm start
+npm start -- -p 3100
 ```
 
 Copy `.env.example` to `.env.local` when you need a public site URL or the preview stub.

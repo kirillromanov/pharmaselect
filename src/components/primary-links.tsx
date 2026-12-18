@@ -7,6 +7,7 @@ type PrimaryLinksProps = {
   currentPath: string | null;
   className?: string;
   linkClassName?: string;
+  onNavigate?: () => void;
 };
 
 export function PrimaryLinks({
@@ -14,6 +15,7 @@ export function PrimaryLinks({
   currentPath,
   className,
   linkClassName,
+  onNavigate,
 }: PrimaryLinksProps) {
   return (
     <ul className={className}>
@@ -27,6 +29,7 @@ export function PrimaryLinks({
               href={item.href}
               aria-current={current ? "page" : undefined}
               className={cn("nav-link", linkClassName)}
+              onClick={onNavigate}
             >
               {labels[item.key]}
             </Link>

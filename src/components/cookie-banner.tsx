@@ -24,7 +24,7 @@ export function CookieBanner() {
         className="mx-auto flex max-w-page flex-col gap-4 rounded-card border border-line bg-white px-5 py-5 shadow-[0_16px_40px_rgb(21_54_74/0.12)] sm:flex-row sm:items-end sm:justify-between sm:px-6"
       >
         <div className="max-w-3xl">
-          <h2 id="cookie-title" className="text-base font-semibold text-navy">
+          <h2 id="cookie-title" className="text-base font-bold text-navy">
             {t("title")}
           </h2>
           <p className="mt-2 text-base leading-relaxed text-navy">{t("body")}</p>

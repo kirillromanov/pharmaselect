@@ -50,13 +50,13 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
-  --text-headline: clamp(2rem, 1.15rem + 2.4vw, 2.75rem);
-  --text-headline--line-height: 1.15;
+  --text-headline: clamp(2rem, 0.5rem + 3.75vw, 3.5rem);
+  --text-headline--line-height: 1.08;
   --text-body: 1.125rem;
   --text-body--line-height: 1.65;
   --text-small: 0.875rem;
   --text-small--line-height: 1.5;
-  --leading-headline: 1.15;
+  --leading-headline: 1.08;
   --leading-body: 1.65;
   --radius-card: 1.5rem;
   --radius-pill: 999px;
@@ -164,6 +164,16 @@
     @apply font-sans;
   }
 
+  h1,
+  h2 {
+    font-weight: 700;
+    line-height: 1.08;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 0.5rem + 3.75vw, 3.5rem);
+  }
+
   :focus-visible {
     outline: 2px solid var(--teal);
     outline-offset: 3px;
@@ -192,22 +202,32 @@
 }
 
 .nav-dialog {
-  margin: 0 0 0 auto;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
   height: 100dvh;
-  max-height: 100dvh;
-  width: min(100%, 24rem);
+  max-height: none;
+  margin: 0;
   border: 0;
   padding: 0;
   background: #ffffff;
   color: var(--navy);
+  overflow: auto;
 }
 
 .nav-dialog[open] {
   display: flex;
+  flex-direction: column;
 }
 
 .nav-dialog::backdrop {
-  background: rgb(21 54 74 / 0.48);
+  background: transparent;
+}
+
+html[data-nav-open],
+html[data-nav-open] body {
+  overflow: hidden;
 }
 
 body {

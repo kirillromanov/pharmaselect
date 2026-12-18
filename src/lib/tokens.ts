@@ -18,8 +18,10 @@ export const palette = {
 } as const;
 
 export const typeScale = {
-  headlinePx: 44,
-  headlineLineHeight: 1.15,
+  /** Desktop h1. The CSS clamp reaches this size from 1280px up. */
+  headlinePx: 56,
+  headlineLineHeight: 1.08,
+  headlineWeight: 700,
   bodyPx: 18,
   bodyLineHeight: 1.65,
   smallPx: 14,

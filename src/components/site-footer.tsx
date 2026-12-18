@@ -28,7 +28,7 @@ export async function SiteFooter() {
         <div className="grid gap-10 sm:grid-cols-3">
           {footerColumns.map((column) => (
             <nav key={column.titleKey} aria-label={t(column.titleKey)}>
-              <h2 className="text-sm font-semibold text-aqua">
+              <h2 className="text-sm font-bold text-aqua">
                 {t(column.titleKey)}
               </h2>
               <ul className="mt-4 space-y-3">

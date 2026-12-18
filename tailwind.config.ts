@@ -46,7 +46,7 @@ const config: Config = {
       },
       fontSize: {
         headline: [
-          `${typeScale.headlinePx / 16}rem`,
+          `clamp(2rem, 0.5rem + 3.75vw, ${typeScale.headlinePx / 16}rem)`,
           { lineHeight: String(typeScale.headlineLineHeight) },
         ],
         body: [
@@ -64,6 +64,9 @@ const config: Config = {
       lineHeight: {
         headline: String(typeScale.headlineLineHeight),
         body: String(typeScale.bodyLineHeight),
+      },
+      fontWeight: {
+        headline: String(typeScale.headlineWeight),
       },
     },
   },
