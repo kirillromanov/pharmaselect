@@ -1,6 +1,6 @@
 # Pharmaselect
 
-English front-end demo for the Pharmaselect corporate website. Phase 1 is the app shell: design tokens, shared header and footer, and a style guide. Later phases add page content. Medical copy in this demo is placeholder text.
+English front-end demo for the Pharmaselect corporate website. The app shell, style guide, and home page are in place. Later phases add the catalogue and product pages. Medical copy in this demo is placeholder text.
 
 ## Run
 
@@ -24,7 +24,7 @@ Copy `.env.example` to `.env.local` when you need a public site URL or the previ
 
 | Path | What it is |
 | --- | --- |
-| `/` | Site shell. Not the marketing home. |
+| `/` | Home page: hero, audience cards, company figures, therapeutic focus, featured-product placeholders, a partner call to action, and a news teaser. |
 | `/styleguide` | Color, type, buttons, chips, and tokens. |
 | `/about`, `/products`, `/therapeutic-areas`, `/partners`, `/quality-regulatory`, `/news`, `/careers`, `/contact` | Layout shells for later phases. |
 | `/privacy`, `/imprint`, `/disclaimer` | Legal shells. The copy is not a real policy. |
