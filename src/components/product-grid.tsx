@@ -18,7 +18,7 @@ export function ProductGrid({
   return (
     <ul className={cn("grid gap-4 md:grid-cols-2 xl:grid-cols-3", className)}>
       {products.map((product) => (
-        <li key={product.slug} className="h-full">
+        <li key={product.slug} className="scroll-reveal h-full">
           <ProductCard product={product} labels={labels} headingLevel={headingLevel} />
         </li>
       ))}

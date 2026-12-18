@@ -117,12 +117,12 @@ export async function ProfessionalDossier({ product }: { product: Product }) {
           <h2 id="safety-title" className={heading}>
             {t("tabs.safety")}
           </h2>
-          <div className="mt-6 max-w-3xl">
+          <div className="info-block mt-6">
             <SafetyNote title={t("safetyTitle")}>
               <p>{product.warnings}</p>
             </SafetyNote>
           </div>
-          <dl className="mt-8 grid max-w-3xl gap-6">
+          <dl className="info-block mt-8 grid gap-6">
             <Field label={t("fields.contraindications")} value={product.contraindications} />
             <Field label={t("fields.warnings")} value={product.warnings} />
             <Field label={t("fields.excipients")} value={product.excipients} />
@@ -241,7 +241,7 @@ export async function ProfessionalDossier({ product }: { product: Product }) {
             </ul>
           )}
 
-          <div className="mt-8 max-w-3xl rounded-card border border-line bg-mint px-6 py-6">
+          <div className="info-block mt-8 rounded-card border border-line bg-mint px-6 py-6">
             <h3 className="text-xl font-bold leading-snug text-navy">{t("medInfoTitle")}</h3>
             <p className="mt-3 text-body text-navy">{product.professional.medInfoContact}</p>
             <div className="mt-6">
