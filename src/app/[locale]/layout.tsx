@@ -6,6 +6,7 @@ import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import Script from "next/script";
 import { Suspense } from "react";
+import { AnalyticsLoader } from "@/components/analytics-loader";
 import { CookieBanner } from "@/components/cookie-banner";
 import { DemoRibbon } from "@/components/demo-ribbon";
 import { OrganizationJsonLd } from "@/components/organization-json-ld";
@@ -18,6 +19,7 @@ import {
   DEMO_RIBBON_DISMISSED,
   DEMO_RIBBON_STORAGE_KEY,
 } from "@/lib/demo-ribbon";
+import { socialImage } from "@/lib/page-meta";
 import { getSiteUrl } from "@/lib/site";
 import { routing, textDirection } from "@/i18n/routing";
 import "../globals.css";
@@ -47,6 +49,7 @@ export async function generateMetadata({
   }
 
   const t = await getTranslations({ locale, namespace: "meta" });
+  const image = socialImage();
 
   return {
     metadataBase: getSiteUrl(),
@@ -60,6 +63,11 @@ export async function generateMetadata({
       siteName: t("title"),
       locale: "en_GB",
       description: t("description"),
+      images: [{ url: image, width: 1200, height: 630, alt: "Pharmaselect, Vienna" }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      images: [{ url: image, width: 1200, height: 630, alt: "Pharmaselect, Vienna" }],
     },
     icons: {
       icon: "/icon.svg",
@@ -130,6 +138,7 @@ export default async function LocaleLayout({
           </main>
           <SiteFooter />
           <CookieBanner />
+          <AnalyticsLoader />
         </NextIntlClientProvider>
       </body>
     </html>
