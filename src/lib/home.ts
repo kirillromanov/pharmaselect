@@ -2,8 +2,8 @@ import { therapeuticAreaSlugs, type TherapeuticAreaSlug } from "@/lib/areas";
 
 /**
  * Home entry points.
- * Patient and professional product pages are a later phase, so both
- * audiences start at the catalogue. Area tiles open that area's products.
+ * Both audiences start at the catalogue. Each product card links to the
+ * hub, the patient page, and the professional page.
  */
 export const homeRoles = [
   { key: "professionals", href: "/products" },

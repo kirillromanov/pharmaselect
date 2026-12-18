@@ -24,14 +24,53 @@
     "summary": "[Placeholder: what this fictional product is.]",
     "howToTake": "[Placeholder: how to take.]",
     "safety": "[Placeholder: safety information.]",
-    "faq": [],
-    "leaflet": null
+    "faq": [
+      {
+        "question": "[Placeholder: a question a patient might ask.]",
+        "answer": "[Placeholder: a plain-language answer. This is not medical advice.]"
+      },
+      {
+        "question": "[Placeholder: another question.]",
+        "answer": "[Placeholder: another plain-language answer. This is not medical advice.]"
+      }
+    ],
+    "leaflet": "/documents/placeholder-leaflet.txt"
   },
   "professional": {
     "mechanism": "[Placeholder: mechanism.]",
-    "studies": [],
-    "references": [],
-    "documents": [],
+    "studies": [
+      {
+        "title": "[Placeholder: study title.]",
+        "summary": "[Placeholder: a summary will be placed here. No results are included.]",
+        "citation": "[Placeholder: citation.]",
+        "doi": null
+      },
+      {
+        "title": "[Placeholder: second study title.]",
+        "summary": "[Placeholder: a summary will be placed here. No results are included.]",
+        "citation": "[Placeholder: citation.]",
+        "doi": null
+      }
+    ],
+    "references": [
+      {
+        "title": "[Placeholder: reference title.]",
+        "citation": "[Placeholder: citation.]",
+        "doi": null
+      },
+      {
+        "title": "[Placeholder: second reference title.]",
+        "citation": "[Placeholder: citation.]",
+        "doi": null
+      }
+    ],
+    "documents": [
+      {
+        "title": "[Placeholder: summary of product characteristics.]",
+        "href": "/documents/placeholder-smpc.txt",
+        "kind": "smpc"
+      }
+    ],
     "medInfoContact": "[Placeholder: medical information contact.]"
   },
   "revisionDate": "2026-12-18",

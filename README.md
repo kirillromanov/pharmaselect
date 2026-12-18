@@ -1,6 +1,6 @@
 # Pharmaselect
 
-English front-end demo for the Pharmaselect corporate website. The app shell, style guide, home page, and product catalogue are in place. Later phases add the patient and professional product pages. Medical copy in this demo is placeholder text.
+English front-end demo for the Pharmaselect corporate website. The app shell, style guide, home page, product catalogue, and product pages are in place. Medical copy in this demo is placeholder text.
 
 ## Run
 
@@ -27,12 +27,15 @@ Copy `.env.example` to `.env.local` when you need a public site URL or the previ
 | `/` | Home page. Featured products are read from the content layer. |
 | `/styleguide` | Color, type, buttons, chips, and tokens. |
 | `/products` | Catalogue with search and filters. Query parameters: `q`, `area`, `form`, `country`. |
+| `/products/[slug]` | Product hub. Passport, breadcrumbs, and a Patient / Professional switch. |
+| `/products/[slug]/patient` | Plain-language patient page. No study data. |
+| `/products/[slug]/professional` | Professional dossier. A per-country flag can show a healthcare professional gate first. |
 | `/therapeutic-areas` | Ophthalmology, rheumatology, and neurology. |
 | `/therapeutic-areas/[area]` | Products in one area. |
 | `/about`, `/partners`, `/quality-regulatory`, `/news`, `/careers`, `/contact` | Layout shells for later phases. |
 | `/privacy`, `/imprint`, `/disclaimer` | Legal shells. The copy is not a real policy. |
 
-Planned routes that are not built yet: `/products/[slug]`, `/products/[slug]/patient`, and `/products/[slug]/professional`. Catalogue cards link to the patient and professional paths. Those addresses use the existing not-found page until that phase.
+Unknown product slugs use the not-found page. Catalogue cards, area pages, and the home featured products link to the hub, the patient page, and the professional page.
 
 ## Design tokens
 
@@ -76,7 +79,9 @@ To connect headless WordPress later:
 2. Replace the file reads inside `getProducts` with GraphQL calls. Keep the cache around that call.
 3. Leave page components on `getProducts`, `getProduct`, and `getAreas` so they do not talk to WordPress directly.
 
-The professional gate flag lives in `src/lib/compliance.ts` as `hcpGateEnabledByCountry`. It is empty in this phase.
+The professional gate flag lives in `src/lib/config.ts` as `hcpGateEnabledByCountry`. `defaultMarketCountry` is the country this demo uses. When that country's flag is `true`, the professional page shows the gate before the dossier and stores the choice in this browser. A country set to `false`, or missing from the map, skips the gate. `src/lib/compliance.ts` re-exports the flag.
+
+The product hub adds Product JSON-LD only when the record has no medical claims. The script carries the product name, URL, and brand. Placeholder clinical text is not copied into it. A clinical string that is not a placeholder skips the script.
 
 ## Preview stub
 

@@ -1,6 +1,9 @@
 /**
- * Per-country switch for the professional (healthcare professional) gate.
- * Later phases read this before showing professional product content.
- * An empty map means the gate is not enabled for any country in this phase.
+ * The professional gate flag lives in `src/lib/config.ts`.
+ * These re-exports keep the existing content-layer import working.
  */
-export const hcpGateEnabledByCountry: Readonly<Record<string, boolean>> = {};
+export {
+  defaultMarketCountry,
+  hcpGateEnabledByCountry,
+  isHcpGateEnabled,
+} from "@/lib/config";
