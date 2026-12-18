@@ -1,0 +1,171 @@
+{
+  "meta": {
+    "title": "Pharmaselect",
+    "titleTemplate": "%s · Pharmaselect",
+    "description": "Corporate website demo for Pharmaselect, based in Vienna. Medical content in this demo is placeholder copy.",
+    "organizationDescription": "Pharmaselect is a Vienna-based company. This website is a front-end demo. Medical content is placeholder copy."
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "brand": {
+    "wordmark": "PHARMASELECT",
+    "home": "Pharmaselect home"
+  },
+  "nav": {
+    "primary": "Primary",
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "about": "About us",
+    "products": "Products",
+    "therapeuticAreas": "Therapeutic areas",
+    "partners": "Partners",
+    "quality": "Quality & Regulatory",
+    "news": "News",
+    "contact": "Contact",
+    "careers": "Careers",
+    "privacy": "Privacy",
+    "imprint": "Imprint",
+    "disclaimer": "Disclaimer"
+  },
+  "footer": {
+    "blurb": "[Placeholder: a short description of Pharmaselect.]",
+    "location": "Vienna",
+    "company": "Company",
+    "explore": "Explore",
+    "legal": "Legal",
+    "styleguide": "Style guide",
+    "rights": "© 2026 Pharmaselect. Demo site.",
+    "medical": "Medical content in this demo is placeholder copy."
+  },
+  "shell": {
+    "eyebrow": "Pharmaselect",
+    "title": "Corporate website",
+    "body": "Shared navigation and visual language for the English demo. The style guide shows color, type, buttons, and chips.",
+    "cta": "View the style guide",
+    "panelTitle": "Abstract color field",
+    "panelBody": "Gradients stand in for photography. No product claims are shown here."
+  },
+  "placeholder": {
+    "eyebrow": "Placeholder"
+  },
+  "pages": {
+    "about": {
+      "title": "About us",
+      "description": "[Placeholder: about Pharmaselect.]",
+      "body": "[Placeholder: this page will be written in a later phase.]"
+    },
+    "products": {
+      "title": "Products",
+      "description": "[Placeholder: product catalogue.]",
+      "body": "[Placeholder: the catalogue will be added in a later phase. No products are listed yet.]"
+    },
+    "therapeuticAreas": {
+      "title": "Therapeutic areas",
+      "description": "[Placeholder: therapeutic areas.]",
+      "body": "[Placeholder: therapeutic-area pages will be added in a later phase.]"
+    },
+    "partners": {
+      "title": "Partners",
+      "description": "[Placeholder: partnership information.]",
+      "body": "[Placeholder: partner information will be added in a later phase.]"
+    },
+    "quality": {
+      "title": "Quality & Regulatory",
+      "description": "[Placeholder: quality and regulatory information.]",
+      "body": "[Placeholder: quality and regulatory content will be added in a later phase. No registrations are stated here.]"
+    },
+    "news": {
+      "title": "News",
+      "description": "[Placeholder: news.]",
+      "body": "[Placeholder: news will be added in a later phase.]"
+    },
+    "careers": {
+      "title": "Careers",
+      "description": "[Placeholder: careers.]",
+      "body": "[Placeholder: careers content will be added in a later phase.]"
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "[Placeholder: contact details.]",
+      "body": "[Placeholder: contact details and the enquiry form will be added in a later phase.]"
+    },
+    "privacy": {
+      "title": "Privacy",
+      "description": "[Placeholder: privacy notice.]",
+      "body": "[Placeholder: this is not a privacy notice. Legal text will be added in a later phase.]"
+    },
+    "imprint": {
+      "title": "Imprint",
+      "description": "[Placeholder: imprint.]",
+      "body": "[Placeholder: this is not an imprint. Company registration details are not invented here and will be added in a later phase.]"
+    },
+    "disclaimer": {
+      "title": "Disclaimer",
+      "description": "[Placeholder: disclaimer.]",
+      "body": "[Placeholder: this is not a medical or legal disclaimer. The text will be added in a later phase.]"
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "That address is not part of this demo."
+  },
+  "cookie": {
+    "region": "Cookie notice",
+    "title": "Cookies",
+    "body": "[Placeholder: this demo stores your cookie choice on this device. It does not set analytics or advertising cookies.]",
+    "accept": "Accept",
+    "essential": "Essential only"
+  },
+  "styleguide": {
+    "title": "Style guide",
+    "description": "Color, typography, buttons, and chips for the Pharmaselect demo.",
+    "intro": "Proposal for the Pharmaselect visual language. Medical examples on this page are placeholders.",
+    "paletteHeading": "COLOR PALETTE (proposal)",
+    "typeHeading": "TYPOGRAPHY & BUTTONS",
+    "roles": {
+      "navy": "Text and headers",
+      "teal": "Primary action",
+      "aqua": "Accent on dark",
+      "mint": "Surfaces",
+      "cloud": "Background",
+      "line": "Hairlines",
+      "amber": "Safety notes"
+    },
+    "headlineSample": "A calm headline for the corporate site",
+    "headlineMeta": "Headline · 44px on large screens · line height 1.15",
+    "bodySample": "Body text is set near 18 pixels with an open line height, so longer passages stay comfortable to read. Use this size for introductions and for explanations people need to take in slowly.",
+    "bodyMeta": "Body · 18px · line height 1.65",
+    "smallSample": "Labels and captions stay smaller, in the same family, with the same calm rhythm.",
+    "smallMeta": "Small · 14px",
+    "buttons": "Buttons",
+    "primary": "Primary action",
+    "secondary": "Secondary",
+    "disabled": "Disabled",
+    "chips": "Chips",
+    "areas": {
+      "ophthalmology": "Ophthalmology",
+      "rheumatology": "Rheumatology",
+      "neurology": "Neurology"
+    },
+    "atc": "ATC [Placeholder]",
+    "chipNote": "Therapeutic-area chips name sections of the site. The ATC chip shows where a classification code will go. It is not a real code.",
+    "safetyTitle": "Safety note",
+    "safetyBody": "[Placeholder: safety information is shown in a note marked with amber. This sentence is not a medical instruction.]",
+    "safetyHint": "Amber is the safety color. The label is navy on the amber fill so it stays readable. Body text stays navy.",
+    "onDarkTitle": "Accent on dark",
+    "onDarkSample": "Aqua is reserved for text and highlights on navy.",
+    "tokensHeading": "Tokens",
+    "tokenFont": "Typeface",
+    "tokenFontValue": "Source Sans 3",
+    "tokenHeadline": "Headline",
+    "tokenHeadlineValue": "44px / 1.15",
+    "tokenBody": "Body",
+    "tokenBodyValue": "18px / 1.65",
+    "tokenRadius": "Card radius",
+    "tokenRadiusValue": "24px",
+    "tokenPill": "Button radius",
+    "tokenPillValue": "Pill"
+  }
+}
