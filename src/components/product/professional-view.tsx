@@ -1,9 +1,7 @@
 import { getTranslations } from "next-intl/server";
-import { HcpGate } from "@/components/product/hcp-gate";
 import { ProductBreadcrumbs, ProductRecord, ViewSwitch } from "@/components/product/product-frame";
-import { ProfessionalDossier } from "@/components/product/professional-dossier";
+import { ProfessionalAccess } from "@/components/product/professional-access";
 import { Chip } from "@/components/ui/chip";
-import { defaultMarketCountry, isHcpGateEnabled } from "@/lib/config";
 import { isTherapeuticAreaSlug } from "@/lib/areas";
 import type { Product } from "@/lib/types/product";
 
@@ -13,8 +11,6 @@ export async function ProfessionalView({ product }: { product: Product }) {
   const areaLabel = isTherapeuticAreaSlug(product.therapeuticArea)
     ? areas(`${product.therapeuticArea}.title`)
     : product.therapeuticArea;
-  const gateEnabled = isHcpGateEnabled(defaultMarketCountry);
-  const dossier = <ProfessionalDossier product={product} />;
 
   return (
     <article>
@@ -30,13 +26,7 @@ export async function ProfessionalView({ product }: { product: Product }) {
         </div>
       </header>
       <div className="mt-10">
-        {gateEnabled ? (
-          <HcpGate slug={product.slug} country={defaultMarketCountry}>
-            {dossier}
-          </HcpGate>
-        ) : (
-          dossier
-        )}
+        <ProfessionalAccess product={product} />
       </div>
       <div className="mx-auto w-full max-w-page px-6 pb-16">
         <ProductRecord product={product} />

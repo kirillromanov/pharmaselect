@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { DossierStart } from "@/components/product/dossier-start";
 import { SectionTabs, type SectionTab } from "@/components/product/section-tabs";
 import { SafetyNote } from "@/components/safety-note";
 import { Button } from "@/components/ui/button";
@@ -30,6 +31,7 @@ export async function ProfessionalDossier({ product }: { product: Product }) {
 
   return (
     <div>
+      <DossierStart />
       <div className="mx-auto w-full max-w-page px-6">
         <ul className="flex flex-wrap gap-2">
           <li>
@@ -152,8 +154,10 @@ export async function ProfessionalDossier({ product }: { product: Product }) {
                     <h3 className="text-xl font-bold leading-snug text-navy">{study.title}</h3>
                     <p className="mt-3 text-body text-navy">{study.summary}</p>
                     <p className="mt-3 text-base leading-relaxed text-ink">{study.citation}</p>
-                    <div className="mt-5 h-3 overflow-hidden rounded-full bg-mint" aria-hidden="true">
-                      <div className="h-full w-2/3 rounded-full bg-teal" />
+                    <div className="mt-5 flex items-center gap-3" aria-hidden="true">
+                      <span className="h-px flex-1 bg-line" />
+                      <span className="size-2 rounded-full bg-mint ring-1 ring-line" />
+                      <span className="h-px flex-1 bg-line" />
                     </div>
                   </li>
                 ))}
