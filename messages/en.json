@@ -47,6 +47,122 @@
     "panelTitle": "Abstract color field",
     "panelBody": "Gradients stand in for photography. No product claims are shown here."
   },
+  "home": {
+    "description": "Pharmaselect is a Vienna-based company working in ophthalmology, rheumatology, and neurology. Medical content in this demo is placeholder copy.",
+    "hero": {
+      "eyebrow": "Vienna · Central and Eastern Europe",
+      "title": "Specialist products for three areas of care",
+      "body": "Pharmaselect is based in Vienna and works in ophthalmology, rheumatology, and neurology across nine countries in Central and Eastern Europe, including hospital niche products.",
+      "note": "[Placeholder: this introduction is not a statement of efficacy, safety, or regulatory status.]",
+      "explore": "Explore products",
+      "partner": "Partner with us"
+    },
+    "visual": {
+      "countriesValue": "9",
+      "countriesLabel": "countries",
+      "reachValue": "~250M",
+      "reachLabel": "people reached"
+    },
+    "roles": {
+      "title": "Choose where to start",
+      "intro": "Four ways into the site. Patient and professional product pages are not published in this demo.",
+      "professionals": {
+        "title": "Healthcare professionals",
+        "body": "The catalogue is the entry point for professional product information.",
+        "link": "Products for professionals"
+      },
+      "patients": {
+        "title": "Patients",
+        "body": "[Placeholder: patient information will be published with each product. This is not a dosing or safety instruction.]",
+        "link": "Products for patients"
+      },
+      "authorities": {
+        "title": "Authorities",
+        "body": "[Placeholder: quality and regulatory material is not published in this demo. No registrations are stated.]",
+        "link": "Quality & Regulatory"
+      },
+      "partners": {
+        "title": "Business partners",
+        "body": "Distribution partnerships for Western Europe, and further interest in Australia, New Zealand, Canada, and the Middle East and North Africa.",
+        "link": "Partner with us"
+      }
+    },
+    "stats": {
+      "title": "At a glance",
+      "countriesValue": "9",
+      "countriesLabel": "Countries with own subsidiaries",
+      "populationValue": "~250M",
+      "populationLabel": "Total population",
+      "areasValue": "3",
+      "areasLabel": "Specialist areas",
+      "hqValue": "Vienna",
+      "hqLabel": "Headquarters"
+    },
+    "areas": {
+      "title": "Therapeutic focus",
+      "intro": "Three specialist areas. Descriptions of treatment are not written yet.",
+      "link": "Therapeutic areas",
+      "ophthalmology": {
+        "title": "Ophthalmology",
+        "body": "[Placeholder: a description of the ophthalmology focus. This is not a treatment claim.]"
+      },
+      "rheumatology": {
+        "title": "Rheumatology",
+        "body": "[Placeholder: a description of the rheumatology focus. This is not a treatment claim.]"
+      },
+      "neurology": {
+        "title": "Neurology",
+        "body": "[Placeholder: a description of the neurology focus. This is not a treatment claim.]"
+      }
+    },
+    "products": {
+      "title": "Featured products",
+      "intro": "[Placeholder: featured products are not listed yet. Names, ingredients, and indications are not invented here.]",
+      "slots": {
+        "ophthalmology": {
+          "name": "[Placeholder: product name]",
+          "body": "[Placeholder: short description.]"
+        },
+        "rheumatology": {
+          "name": "[Placeholder: product name]",
+          "body": "[Placeholder: short description.]"
+        },
+        "neurology": {
+          "name": "[Placeholder: product name]",
+          "body": "[Placeholder: short description.]"
+        }
+      },
+      "cta": "Browse the catalogue"
+    },
+    "partner": {
+      "title": "Partner with us",
+      "body": "Pharmaselect is seeking distribution partners for Western Europe, and is looking toward Australia, New Zealand, Canada, and the Middle East and North Africa.",
+      "note": "[Placeholder: partnership terms are not stated on this demo.]",
+      "cta": "Partner with us"
+    },
+    "news": {
+      "title": "News",
+      "intro": "[Placeholder: no news is published in this demo.]",
+      "items": {
+        "one": {
+          "kicker": "[Placeholder: date]",
+          "headline": "[Placeholder: headline]",
+          "body": "[Placeholder: summary. This is not an announcement.]"
+        },
+        "two": {
+          "kicker": "[Placeholder: date]",
+          "headline": "[Placeholder: second headline]",
+          "body": "[Placeholder: summary. This is not an announcement.]"
+        },
+        "three": {
+          "kicker": "[Placeholder: date]",
+          "headline": "[Placeholder: third headline]",
+          "body": "[Placeholder: summary. This is not an announcement.]"
+        }
+      },
+      "cta": "All news"
+    }
+  },
   "placeholder": {
     "eyebrow": "Placeholder"
   },

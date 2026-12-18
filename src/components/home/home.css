@@ -1,0 +1,72 @@
+@keyframes home-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.4rem);
+  }
+}
+
+@keyframes home-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+
+  50% {
+    transform: translate3d(1.25rem, -0.85rem, 0);
+  }
+}
+
+.home-card:hover,
+.home-card:focus-visible {
+  border-color: var(--teal);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--navy) 8%, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .home-float {
+    animation: home-float 6.5s ease-in-out infinite;
+  }
+
+  .home-float-late {
+    animation: home-float 7.5s ease-in-out 0.8s infinite;
+  }
+
+  .home-drift {
+    animation: home-drift 16s ease-in-out infinite;
+  }
+
+  .home-card,
+  .home-arrow {
+    transition:
+      transform 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .home-card:hover,
+  .home-card:focus-visible {
+    transform: translateY(-0.25rem);
+  }
+
+  .home-card:hover .home-arrow,
+  .home-card:focus-visible .home-arrow {
+    transform: translateX(0.25rem);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-scroll-drift {
+      animation-name: home-drift;
+      animation-duration: 1s;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
