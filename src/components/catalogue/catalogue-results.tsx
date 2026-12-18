@@ -41,6 +41,7 @@ export async function CatalogueResults({ searchParams }: CatalogueResultsProps) 
     ophthalmology: areas("ophthalmology.title"),
     rheumatology: areas("rheumatology.title"),
     neurology: areas("neurology.title"),
+    overview: card("overview"),
     patient: card("patient"),
     professional: card("professional"),
   };

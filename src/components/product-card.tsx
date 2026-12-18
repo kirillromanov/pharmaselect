@@ -5,6 +5,7 @@ import { productMeta } from "@/lib/catalogue";
 import type { Product } from "@/lib/types/product";
 
 export type ProductCardLabels = Record<TherapeuticAreaSlug, string> & {
+  overview: string;
   patient: string;
   professional: string;
 };
@@ -26,16 +27,25 @@ export function ProductCard({ product, labels, headingLevel = "h2" }: ProductCar
   return (
     <article className="flex h-full flex-col rounded-card border border-line bg-white p-6">
       <Chip className="self-start">{area}</Chip>
-      <Heading className="mt-5 text-xl font-bold leading-snug text-navy">{product.name}</Heading>
+      <Heading className="mt-5 text-xl font-bold leading-snug text-navy">
+        <Link
+          href={`/products/${product.slug}`}
+          className="text-navy no-underline hover:text-teal hover:underline"
+        >
+          {product.name}
+        </Link>
+      </Heading>
       <p className="mt-3 text-base leading-relaxed text-ink">{productMeta(product)}</p>
       <div className="mt-6 flex flex-1 flex-col justify-end">
         <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-line pt-5">
-          <Link href={`/products/${product.slug}/patient`} prefetch={false} className={linkClass}>
+          <Link href={`/products/${product.slug}`} className={linkClass}>
+            {labels.overview}
+          </Link>
+          <Link href={`/products/${product.slug}/patient`} className={linkClass}>
             {labels.patient}
           </Link>
           <Link
             href={`/products/${product.slug}/professional`}
-            prefetch={false}
             className={linkClass}
           >
             {labels.professional}
